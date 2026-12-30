@@ -1,0 +1,68 @@
+{
+  "name": "figma-make-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "rm -f .next/dev/lock && NODE_OPTIONS=\"--no-deprecation ${NODE_OPTIONS:-}\" exec next dev --port 3000 --hostname 0.0.0.0",
+    "build": "NODE_ENV=production RAYON_NUM_THREADS=1 TOKIO_WORKER_THREADS=1 MALLOC_ARENA_MAX=1 NODE_OPTIONS=\"--no-deprecation --max-old-space-size=1024 --max-semi-space-size=16\" sh -c 'rm -rf .next/cache .next/lock && if [ -n \"$FIGMA_EID\" ]; then payload build; else next build; fi'",
+    "start": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next start",
+    "lint": "tsc --noEmit",
+    "format": "oxfmt",
+    "generate:importmap": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:importmap",
+    "generate:types": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:types",
+    "payload": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload"
+  },
+  "dependencies": {
+    "@payloadcms/figma": "1.0.0-beta.6",
+    "@payloadcms/next": "4.0.0-beta.12",
+    "@payloadcms/plugin-cloud-storage": "4.0.0-beta.12",
+    "@payloadcms/plugin-mcp": "4.0.0-beta.12",
+    "@payloadcms/richtext-lexical": "4.0.0-beta.12",
+    "@payloadcms/translations": "4.0.0-beta.12",
+    "@payloadcms/ui": "4.0.0-beta.12",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "graphql": "^16.8.1",
+    "html-react-parser": "^5.2.10",
+    "lucide-react": "^1.91.0",
+    "monaco-editor": "0.55.1",
+    "next": "16.4.6",
+    "payload": "4.0.0-beta.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "24.12.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "^0.187.0",
+    "oxfmt": "^0.73.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "pnpm": "^9 || ^10 || ^11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "unrs-resolver"
+    ]
+  },
+  "overrides": {
+    "monaco-editor@0.55.1>dompurify": "3.5.0"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "unrs-resolver"
+  ]
+}
